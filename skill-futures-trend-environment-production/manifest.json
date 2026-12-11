@@ -1,0 +1,110 @@
+{
+  "skill": "skill-futures-trend-environment",
+  "analysis_schema_version": "0.2.0",
+  "build_id": "B-CTA-TREND-ENV-001",
+  "build_name": "期货趋势策略环境",
+  "built_on": "2026-09-25",
+  "as_of_date": "2026-09-09",
+  "source": "上游行情源为 PandaData；BUILD 从用户指定的本地行情缓存读取，不在本次运行中调用 SDK 或下载数据",
+  "upstream_vendor": [
+    "pandadata"
+  ],
+  "upstream_dataset": [
+    "futures_main_daily_post"
+  ],
+  "upstream_method": "get_future_daily_post（根据本地 futures_main_daily_post 数据集标识；本次 BUILD 未直接调用）",
+  "adjustment_method": [
+    "close_pcr"
+  ],
+  "dynamic_pool_source": "data_store/derived/universe_v2/dynamic_pool_daily.parquet",
+  "data_downloaded_by_skill": false,
+  "source_file_count": 8,
+  "input_file_count": 9,
+  "source_latest_file_mtime_epoch": 1788965495.805397,
+  "input_files": [
+    {
+      "path": "data_store\\canonical\\main_adjusted\\year=2019\\request-ea1b9689d70f47eb_year=2019.parquet",
+      "sha256": "713fc5e1bd76d810ec59e080a30eb715aae8dc9564a184a319d61e36db48c4f1",
+      "mtime_epoch": 1788965490.7413154
+    },
+    {
+      "path": "data_store\\canonical\\main_adjusted\\year=2020\\request-ea1b9689d70f47eb_year=2020.parquet",
+      "sha256": "3a8c838ecf53d17f889a3b358b76e86d5ba1ed13ec487616c224502dcb05e05d",
+      "mtime_epoch": 1788965490.7733152
+    },
+    {
+      "path": "data_store\\canonical\\main_adjusted\\year=2021\\request-ea1b9689d70f47eb_year=2021.parquet",
+      "sha256": "20a540db5b7c2b00d1126330bdd06662b6fe93a7a486d4bdaa98723cd89d6226",
+      "mtime_epoch": 1788965490.8083148
+    },
+    {
+      "path": "data_store\\canonical\\main_adjusted\\year=2022\\request-ea1b9689d70f47eb_year=2022.parquet",
+      "sha256": "888f1666c8cc19106fecb8a2b3e9b918784252af5a769e6f6bb44155958a9e2a",
+      "mtime_epoch": 1788965490.8423145
+    },
+    {
+      "path": "data_store\\canonical\\main_adjusted\\year=2023\\request-ea1b9689d70f47eb_year=2023.parquet",
+      "sha256": "b5d3f6fd99f710ab537b1a06fa57527a9c08893aeadee62d483aba2731fced71",
+      "mtime_epoch": 1788965490.877315
+    },
+    {
+      "path": "data_store\\canonical\\main_adjusted\\year=2024\\request-cbf842ae60445068_year=2024.parquet",
+      "sha256": "fccf31d466b3ffa9f0856a45bd011d95dbfe1ae35126ea0393e5a10817c26e64",
+      "mtime_epoch": 1788965495.7321303
+    },
+    {
+      "path": "data_store\\canonical\\main_adjusted\\year=2025\\request-cbf842ae60445068_year=2025.parquet",
+      "sha256": "d732ec95bbfe06d006f095aeec11ad5208915901b6c48491836c59f7b45d0d53",
+      "mtime_epoch": 1788965495.7710986
+    },
+    {
+      "path": "data_store\\canonical\\main_adjusted\\year=2026\\request-cbf842ae60445068_year=2026.parquet",
+      "sha256": "79c33b7f707c48659ef41176bd0f7ca0bfdc59b8af2c5abba2b17a1fd549c5a1",
+      "mtime_epoch": 1788965495.805397
+    },
+    {
+      "path": "data_store\\derived\\universe_v2\\dynamic_pool_daily.parquet",
+      "sha256": "204fd51e7e045501c5af94f3a83a2320e5a2addafb6a1798d1c93ff87dfc1351",
+      "mtime_epoch": 1789108866.883544
+    }
+  ],
+  "price_rows": 137247,
+  "product_metric_rows": 137247,
+  "environment_rows": 1611,
+  "database_rows": 138858,
+  "database_contract": {
+    "file": "database.parquet",
+    "primary_key": [
+      "trade_date",
+      "build_id",
+      "target_id",
+      "result_type"
+    ],
+    "required_columns": [
+      "trade_date",
+      "build_id",
+      "build_name",
+      "target_id",
+      "result_type",
+      "result_value",
+      "result_json",
+      "data_version",
+      "update_time"
+    ]
+  },
+  "core_window_days": 21,
+  "exploratory_threshold": "各品种自身过去最多756个有效观测的中位数；至少252个历史观测；不代表策略收益门槛",
+  "formulas": {
+    "trend_signal_to_noise": "abs(窗口累计对数收益)/(日对数收益标准差*sqrt(窗口交易日数))",
+    "range_amplitude": "(窗口最高价-窗口最低价)/窗口起点收盘价",
+    "direction": "窗口累计收益正负单独报告",
+    "path_efficiency_auxiliary": "abs(累计对数收益)/窗口每日对数收益绝对值之和"
+  },
+  "sector_mapping": "本地主力行情的行业映射不完整时不输出全市场板块比例",
+  "files": {
+    "database.parquet": "2ddb1f506aa1a98eb762750d027c079d0898fd5c069ebbf4d5f44b77f5d746fe",
+    "product_metrics.parquet": "91cb1a0608569b70c16048145061df09855da1f7bdc73581ecdfdaada6a15444",
+    "environment_daily.parquet": "6f5170aa442e660b4cbc7ccd05b05090918e454fe52c56d286bdc99178b0ce57",
+    "quadrant_products.parquet": "b9e69d9ce07f427f85016762909b47c09df278ae60d9652659da6a1aa8b93518"
+  }
+}
