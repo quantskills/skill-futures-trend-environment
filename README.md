@@ -14,6 +14,8 @@
 ---
 <!-- LIANGSHUYUAN:BADGE:END -->
 
+简体中文 | [English](README.en.md)
+
 # CTA低频趋势跟踪策略环境skill
 
 > 量枢院共创成果（编号：`TS-LSY03-003` · 作者：**Stephen_**）。
@@ -26,3 +28,14 @@
 ## 免责声明
 
 仅用于量化研究与方法验证，不构成任何投资建议。
+
+## 风险边界、社区声明与开源协议
+
+- **数据来源**：Local PandaData futures daily market cache and dynamic liquidity pool files supplied by the user (`*-build/references/data_guide.md`).
+- **核心假设**：Continuous/dominant futures contract series and liquidity filters accurately reflect the tradable Chinese commodity/financial futures universe.
+- **关键参数**：Trend lookback windows, liquidity pool selection rules, SNR/breadth aggregation horizons, and regime thresholds.
+- **适用限制**：Does not download live market data or emit buy/sell signals; lagging regime indicators can shift abruptly during macro shocks.
+- **风险边界**：Regime diagnostics describe historical/current trend structure for research monitoring only and do not guarantee future CTA profitability.
+- **非投资建议声明**：本仓库内容仅用于量化研究与教育学习，**不构成任何投资建议**、交易要约或收益承诺；历史回测与样本研究不代表未来表现。
+- **社区项目状态**：本项目由量枢院（PandaAI 生态下的 AI 量化研究共创社区，非 QuantSkills 下属机构）成员 **Stephen_** 共创贡献，属于 QuantSkills 社区项目（Community Project），未宣称获得 QuantSkills 官方认证或背书。
+- **开源协议**：本项目采用 [GNU GPL-3.0-only](LICENSE) 开源协议。
